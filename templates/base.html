@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kino & Anime Hub • Premium</title>
+  {% include 'components/_styles.html' %}
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header>
+      <h1>KINO & ANIME HUB</h1>
+      <p class="subtitle">Eng sifatli kontentlar bir joyda</p>
+    </header>
+
+    <!-- Bio Links (LinkBio modeli) -->
+    <div class="links-section">
+      <h2 class="section-title">🔗 Bizning Havolalar</h2>
+      {% for link in links %}
+      {% if link.title == 'Telegram' %}
+      <a href="{{ link.url }}" class="link-btn">
+        <span style="font-size: 1.5rem;">📢</span>
+        <span>Telegram Kanal</span>
+      </a>
+      {% endif %}
+      {% endfor %}
+      {% for link in links %}
+      {% if link.title == 'YouTube' %}
+      <a href="{{ link.url }}" class="link-btn">
+        <span style="font-size: 1.5rem;">▶️</span>
+        <span>YouTube Kanal</span>
+      </a>
+      {% endif %}
+      {% endfor %}
+      {% for link in links %}
+      {% if link.title == 'Instagram' %}
+      <a href="{{ link.url }}" class="link-btn">
+        <span style="font-size: 1.5rem;">📸</span>
+        <span>Instagram</span>
+      </a>
+      {% endif %}
+      {% endfor %}
+      {% for link in links %}
+      {% if link.title == 'Download' %}
+      <a href="{{ link.url }}" class="link-btn">
+        <span style="font-size: 1.5rem;">⬇️</span>
+        <span>Yuklab Olish</span>
+      </a>
+      {% endif %}
+      {% endfor %}
+    </div>
+
+    <!-- Content Section -->
+    <h2 class="section-title" style="margin-bottom: 25px;">🌟 Yangi va Mashhur Kontentlar</h2>
+
+    <div class="content-grid" id="contentGrid">
+      <!-- JavaScript orqali yoki Django orqali to'ldiriladi -->
+    </div>
+
+  </div>
+
+  <script>
+    // Misol uchun kontentlar (keyinchalik Django dan keladi)
+    const contents = [
+      { title: "Solo Leveling Season 2", year: "2025", img: "https://picsum.photos/id/1015/400/300" },
+      { title: "Dune: Messiah", year: "2026", img: "https://picsum.photos/id/201/400/300" },
+      { title: "Jujutsu Kaisen", year: "2025", img: "https://picsum.photos/id/237/400/300" },
+      { title: "Arcane Season 2", year: "2025", img: "https://picsum.photos/id/180/400/300" },
+      { title: "The Batman Part II", year: "2026", img: "https://picsum.photos/id/251/400/300" },
+    ];
+
+    function renderContent() {
+      const grid = document.getElementById('contentGrid');
+      grid.innerHTML = contents.map(item => `
+        <div class="card">
+          <img src="${item.img}" alt="${item.title}">
+          <div class="card-info">
+            <div class="card-title">${item.title}</div>
+            <div class="card-meta">${item.year} • Anime / Kino</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.onload = renderContent;
+  </script>
+
+</body>
+</html>
